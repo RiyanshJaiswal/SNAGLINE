@@ -236,8 +236,10 @@ def test_non_string_signatures_are_dropped_before_counting(
             episode_id="ep",
             timestamp=100.0 + i,
             action_type="tool_call",
-            action_signature=bad_signature,  # type: ignore[arg-type]
+            action_signature="sig",
             tool_name=f"tool{i}",
         )
+        # Exercise the detector guard with an event that bypassed construction.
+        object.__setattr__(event, "action_signature", bad_signature)
         assert detector.observe(event) is None
     assert "ep" not in detector._windows

@@ -87,6 +87,12 @@ class StepEvent:
         None  # host-declared task/intent or high-level purpose (issue #603)
     )
 
+    def __post_init__(self) -> None:
+        if not isinstance(self.action_type, str):
+            raise ValueError("action_type must be a string")
+        if not isinstance(self.action_signature, str):
+            raise ValueError("action_signature must be a string")
+
 
 @dataclass(frozen=True, slots=True)
 class EpisodeMeta:
